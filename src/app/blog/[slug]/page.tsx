@@ -43,7 +43,7 @@ export default function ArticlePage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg)' }}>
-        <div className="text-4xl text-accent hover-scribble">Loading notes... 📝</div>
+        <div className="text-xl text-text-muted font-medium tracking-widest uppercase">Loading Article...</div>
       </div>
     );
   }
@@ -51,10 +51,10 @@ export default function ArticlePage() {
   if (notFound || !article) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center" style={{ background: 'var(--bg)' }}>
-        <h1 className="text-6xl text-accent3 mb-4 hover-scribble" style={{ transform: 'rotate(-2deg)' }}>Article not found! 🕵️</h1>
-        <p className="text-3xl text-text-dim mb-8">It may have been unpublished or removed.</p>
+        <h1 className="text-4xl text-text mb-4 font-semibold" style={{ fontFamily: '"Playfair Display", serif' }}>Article Not Found</h1>
+        <p className="text-lg text-text-dim mb-8">The requested article may have been unpublished or removed.</p>
         <Link href="/blog" className="btn-accent">
-          Back to Blog ➔
+          Return to Blog
         </Link>
       </div>
     );
@@ -67,37 +67,36 @@ export default function ArticlePage() {
   });
 
   return (
-    <article className="min-h-screen pt-12 pb-24" style={{ background: 'var(--bg)' }}>
-      <div className="absolute inset-0 dot-grid" style={{ opacity: 0.3 }} />
+    <article className="min-h-screen pt-12 pb-24" style={{ background: 'transparent' }}>
       
       {/* Header */}
-      <header className="max-w-4xl mx-auto px-5 md:px-8 mb-16 relative z-10">
+      <header className="max-w-4xl mx-auto px-5 md:px-8 mb-12 relative z-10 text-center">
         <button
           onClick={() => router.push('/blog')}
-          className="text-2xl text-text-muted hover:text-accent transition-colors mb-8 inline-flex items-center gap-2 hover-scribble"
+          className="text-sm font-semibold uppercase tracking-wider text-text-muted hover:text-accent transition-colors mb-12 inline-flex items-center gap-2"
         >
           <span>←</span> Back to Articles
         </button>
 
         {article.tags && article.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="flex flex-wrap justify-center gap-2 mb-6">
             {article.tags.map((tag) => (
-              <span key={tag} className="tag text-xl">
-                #{tag}
+              <span key={tag} className="text-xs font-mono px-2 py-1 bg-border/20 rounded text-text-muted border border-border">
+                {tag}
               </span>
             ))}
           </div>
         )}
 
-        <h1 className="text-6xl md:text-7xl text-text mb-6 hover-scribble inline-block" style={{ transform: 'rotate(1deg)' }}>
+        <h1 className="text-4xl md:text-5xl text-text mb-6 font-semibold leading-tight" style={{ fontFamily: '"Playfair Display", serif' }}>
           {article.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-2xl" style={{ color: 'var(--text-dim)' }}>
-          <p className="flex items-center gap-2">
-            <span className="text-accent2">✎</span> {article.author}
+        <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-sm uppercase tracking-widest font-medium" style={{ color: 'var(--text-dim)' }}>
+          <p className="text-accent">
+            {article.author}
           </p>
-          <div className="w-1.5 h-1.5 rounded-full bg-border" />
+          <div className="w-1 h-1 rounded-full bg-border" />
           <p>{formattedDate}</p>
         </div>
       </header>
@@ -105,14 +104,12 @@ export default function ArticlePage() {
       {/* Cover Image */}
       {article.cover_image && (
         <div className="max-w-5xl mx-auto px-5 md:px-8 mb-16 relative z-10">
-          <div className="relative aspect-[21/9] md:aspect-[2.5/1] overflow-hidden bg-white p-3 shadow-xl hover-scribble border-2 border-dashed border-gray-400" style={{ transform: 'rotate(-1deg)' }}>
-            <div className="absolute -top-4 left-1/4 w-24 h-8 bg-white/50 backdrop-blur-sm z-10" style={{ transform: 'rotate(4deg)' }} />
-            <div className="absolute -bottom-4 right-1/4 w-24 h-8 bg-white/50 backdrop-blur-sm z-10" style={{ transform: 'rotate(-4deg)' }} />
+          <div className="relative aspect-[21/9] md:aspect-[2.5/1] overflow-hidden rounded-xl border border-border shadow-lg">
             <Image
               src={article.cover_image}
               alt={article.title}
               fill
-              className="object-cover sepia-[.2]"
+              className="object-cover"
               priority
             />
           </div>
@@ -121,7 +118,9 @@ export default function ArticlePage() {
 
       {/* Content */}
       <div className="max-w-3xl mx-auto px-5 md:px-8 relative z-10">
-        <MarkdownRenderer content={article.content} />
+        <div className="p-8 md:p-12 rounded-xl border border-border bg-bg-surface shadow-sm">
+          <MarkdownRenderer content={article.content} />
+        </div>
       </div>
     </article>
   );

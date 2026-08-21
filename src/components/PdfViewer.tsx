@@ -58,22 +58,20 @@ export default function PdfViewer({ url }: PdfViewerProps) {
       
       {/* Controls Top */}
       <div className="w-full max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-4 mb-8">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 bg-bg border border-border p-1 rounded">
           <button
             type="button"
             onClick={zoomOut}
-            className="w-12 h-12 flex items-center justify-center text-4xl hover-scribble"
-            style={{ color: 'var(--text)', border: '2px dashed var(--border)', borderRadius: '50%', background: 'var(--bg)' }}
+            className="w-8 h-8 flex items-center justify-center text-lg text-text-dim hover:text-accent hover:bg-border/30 rounded transition-colors"
             aria-label="Zoom out"
           >
             -
           </button>
-          <span className="text-2xl text-text-dim w-16 text-center">{Math.round(scale * 100)}%</span>
+          <span className="text-xs font-mono text-text-dim w-12 text-center">{Math.round(scale * 100)}%</span>
           <button
             type="button"
             onClick={zoomIn}
-            className="w-12 h-12 flex items-center justify-center text-4xl hover-scribble"
-            style={{ color: 'var(--text)', border: '2px dashed var(--border)', borderRadius: '50%', background: 'var(--bg)' }}
+            className="w-8 h-8 flex items-center justify-center text-lg text-text-dim hover:text-accent hover:bg-border/30 rounded transition-colors"
             aria-label="Zoom in"
           >
             +
@@ -83,14 +81,14 @@ export default function PdfViewer({ url }: PdfViewerProps) {
         <a
           href={url}
           download
-          className="btn-outline"
+          className="btn-outline text-sm py-2"
         >
           Download PDF ↓
         </a>
       </div>
 
       {error ? (
-        <div className="py-20 text-center text-accent3 text-3xl max-w-md hover-scribble">
+        <div className="py-20 text-center text-red-400 text-lg max-w-md">
           {error}
         </div>
       ) : (
@@ -105,8 +103,8 @@ export default function PdfViewer({ url }: PdfViewerProps) {
               onLoadSuccess={onLoadSuccess}
               onLoadError={(err) => setError(err.message || 'Failed to load PDF.')}
               loading={
-                <div className="py-24 flex items-center justify-center text-3xl text-accent hover-scribble">
-                  Rendering pages... 📄
+                <div className="py-24 flex items-center justify-center text-sm font-medium tracking-widest uppercase text-text-muted">
+                  Rendering Document...
                 </div>
               }
             >
@@ -115,31 +113,31 @@ export default function PdfViewer({ url }: PdfViewerProps) {
                 scale={scale}
                 renderAnnotationLayer
                 renderTextLayer
-                className="shadow-[8px_8px_0_var(--border)] border-2 border-dashed border-gray-400 [&>canvas]:mx-auto bg-white p-2"
+                className="shadow-lg border border-border bg-white [&>canvas]:mx-auto"
               />
             </Document>
           </div>
 
-          <p className="sm:hidden text-text-muted text-xl mt-6">Swipe to turn pages 👋</p>
+          <p className="sm:hidden text-text-muted text-xs uppercase tracking-widest mt-6">Swipe to turn pages</p>
 
           {/* Controls Bottom */}
-          <div className="w-full max-w-2xl mx-auto flex items-center justify-between gap-4 mt-10">
+          <div className="w-full max-w-2xl mx-auto flex items-center justify-between gap-4 mt-8">
             <button
               type="button"
               onClick={goPrev}
               disabled={pageNumber <= 1}
-              className="btn-outline disabled:opacity-30 disabled:cursor-not-allowed"
+              className="btn-outline text-sm py-2 disabled:opacity-30 disabled:cursor-not-allowed"
             >
               ← Prev
             </button>
-            <span className="text-2xl text-text-dim text-center">
+            <span className="text-xs font-mono uppercase tracking-widest text-text-dim text-center">
               Page {pageNumber}{numPages ? ` of ${numPages}` : ''}
             </span>
             <button
               type="button"
               onClick={goNext}
               disabled={!numPages || pageNumber >= numPages}
-              className="btn-outline disabled:opacity-30 disabled:cursor-not-allowed"
+              className="btn-outline text-sm py-2 disabled:opacity-30 disabled:cursor-not-allowed"
             >
               Next →
             </button>

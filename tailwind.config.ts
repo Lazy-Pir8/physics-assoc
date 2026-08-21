@@ -10,39 +10,42 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Chalkboard theme
-        board: '#2b3a32',
-        'board-dark': '#1e2923',
-        chalk: '#f4f4f0',
-        'chalk-dim': '#b8b8b0',
+        // Core brand palette — warm, formal, slightly funky
+        charcoal: '#1a1a1a',
+        ink: '#0e0e0e',
+        chalk: '#f5f2eb',
+        cream: '#faf8f3',
+        sand: '#e8e4db',
+        warm: '#d4cfc4',
         
-        // Chalk accents
-        'chalk-yellow': '#fbe577',
-        'chalk-blue': '#8dbbe0',
-        'chalk-pink': '#f19db5',
-        'chalk-green': '#a4d69f',
-        'chalk-orange': '#f2a679',
+        // Accent spectrum
+        coral: '#e8553d',
+        vermillion: '#c4392b',
+        amber: '#e6940a',
+        teal: '#1a9e8f',
+        cyan: '#2bc4c4',
+        lime: '#8cc63f',
         
-        // Legacy compat
+        // Legacy compat (admin pages use these)
         black: '#000000',
         prussian: '#14213d',
-        orange: '#fbe577',
+        orange: '#e8553d',
         alabaster: '#e5e5e5',
         white: '#ffffff',
-        dark: '#1e2923',
-        'dark-secondary': '#2b3a32',
-        accent: '#fbe577',
+        dark: '#1a1a1a',
+        'dark-secondary': '#2a2a2a',
+        accent: '#e8553d',
       },
       fontFamily: {
-        display: ['"Slackside One"', 'cursive'],
-        body: ['"Slackside One"', 'cursive'],
-        mono: ['"Slackside One"', 'cursive'],
-        poppins: ['"Slackside One"', 'cursive'],
+        display: ['"Playfair Display"', 'serif'],
+        body: ['"Inter"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        poppins: ['"Inter"', 'sans-serif'],
       },
       fontSize: {
-        'hero': 'clamp(3.5rem, 10vw, 8rem)',
-        'display': 'clamp(2.5rem, 6vw, 4.5rem)',
-        'section': 'clamp(2rem, 4vw, 3.5rem)',
+        'hero': 'clamp(3rem, 8vw, 6rem)',
+        'display': 'clamp(2rem, 5vw, 4rem)',
+        'section': 'clamp(1.5rem, 4vw, 2.5rem)',
       },
     },
   },

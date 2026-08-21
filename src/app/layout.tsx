@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import { Header, Footer, ThemeProvider } from '@/components';
+import ParticleBackground from '@/components/ParticleBackground';
 
 export const metadata: Metadata = {
   title: 'Physics Association | BITS Pilani',
@@ -41,7 +42,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Slackside+One&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
         <script
@@ -52,18 +53,19 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <ThemeProvider>
+          <ParticleBackground />
           <Toaster
             position="top-right"
             containerStyle={{ top: 80, zIndex: 9999 }}
             toastOptions={{
               duration: 4500,
               style: {
-                background: 'var(--bg-raised)',
+                background: 'var(--bg-surface)',
                 color: 'var(--text)',
-                border: '2px dashed var(--border)',
+                border: '1px solid var(--border)',
                 maxWidth: '420px',
-                fontFamily: '"Slackside One", cursive',
-                fontSize: '1.25rem',
+                fontFamily: '"Inter", sans-serif',
+                fontSize: '0.9rem',
               },
             }}
           />

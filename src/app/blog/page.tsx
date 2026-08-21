@@ -73,33 +73,29 @@ export default function BlogPage() {
       <section style={{ background: 'var(--bg-raised)' }}>
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-16">
           
-          {/* Search & Filter - Drawn Box Style */}
-          <div className="flex flex-col md:flex-row gap-6 mb-12 p-6 border-4 border-dashed rounded-[20px_255px_15px_225px] shadow-[4px_4px_0_var(--border)]" style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}>
+          {/* Search & Filter */}
+          <div className="flex flex-col md:flex-row gap-6 mb-12 p-6 rounded-lg border border-border bg-bg-surface shadow-sm">
             
             {/* Search input */}
             <div className="relative flex-1">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-2xl" style={{ color: 'var(--text-muted)' }}>
-                🔍
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
               </span>
               <input
                 type="text"
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 text-2xl outline-none transition-colors border-b-2 border-dashed bg-transparent"
-                style={{
-                  borderColor: 'var(--border)',
-                  color: 'var(--text)',
-                }}
+                className="w-full pl-12 pr-4 py-3 text-sm outline-none transition-colors border border-border rounded bg-bg text-text focus:border-accent"
               />
             </div>
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2 items-center">
-              <span className="text-2xl text-accent2 mr-2" style={{ transform: 'rotate(-2deg)' }}>Tags:</span>
+              <span className="text-sm uppercase tracking-wider text-text-dim font-medium mr-2">Tags:</span>
               <button
                 onClick={() => setSelectedTag(null)}
-                className="tag text-xl"
+                className="text-xs font-mono px-3 py-1.5 rounded transition-colors border"
                 style={{
                   background: selectedTag === null ? 'var(--accent)' : 'transparent',
                   color: selectedTag === null ? 'var(--bg)' : 'var(--text-dim)',
@@ -112,7 +108,7 @@ export default function BlogPage() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
-                  className="tag text-xl"
+                  className="text-xs font-mono px-3 py-1.5 rounded transition-colors border"
                   style={{
                     background: selectedTag === tag ? 'var(--accent)' : 'transparent',
                     color: selectedTag === tag ? 'var(--bg)' : 'var(--text-dim)',
@@ -131,29 +127,25 @@ export default function BlogPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-32 border-4 border-dashed rounded-xl animate-pulse"
-                  style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
+                  className="h-48 rounded-lg border border-border bg-bg-surface animate-pulse"
                 />
               ))}
             </div>
           ) : filteredArticles.length > 0 ? (
-            <div className="space-y-4">
+            <div className="space-y-6">
               {filteredArticles.map((article) => (
                 <BlogCard key={article.id} article={article} />
               ))}
             </div>
           ) : (
-            <div
-              className="text-center py-20 border-4 border-dashed rounded-[255px_15px_225px_15px] shadow-[4px_4px_0_var(--border)]"
-              style={{ borderColor: 'var(--border)', background: 'var(--bg)', transform: 'rotate(1deg)' }}
-            >
-              <h3 className="text-5xl text-accent3 mb-4 hover-scribble inline-block">
-                {searchQuery || selectedTag ? 'Nothing found! 🕵️' : 'No articles yet! 📝'}
+            <div className="text-center py-24 rounded-lg border border-border bg-bg-surface">
+              <h3 className="text-2xl text-text font-medium mb-4" style={{ fontFamily: '"Playfair Display", serif' }}>
+                {searchQuery || selectedTag ? 'No articles found' : 'No articles available'}
               </h3>
-              <p className="text-3xl text-text-dim">
+              <p className="text-text-dim">
                 {searchQuery || selectedTag
-                  ? 'Try adjusting your search or filter.'
-                  : 'Check back soon for amazing physics articles.'}
+                  ? 'Try adjusting your search query or selected tags.'
+                  : 'Check back soon for new insights and updates.'}
               </p>
             </div>
           )}

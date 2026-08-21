@@ -3,44 +3,23 @@ import React from 'react';
 export default function BlogHero() {
   return (
     <section
-      className="relative overflow-hidden border-b-4 border-dashed"
-      style={{ background: 'var(--bg)', minHeight: '40vh', borderColor: 'var(--border)' }}
+      className="relative overflow-hidden flex items-center justify-center"
+      style={{ minHeight: '40vh', background: 'transparent' }}
     >
-      <div className="absolute inset-0 dot-grid" style={{ opacity: 0.4 }} />
-
-      <div
-        className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-center"
-        style={{ minHeight: '40vh' }}
-      >
-        <div className="text-center max-w-3xl">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 text-center">
+        <div className="max-w-3xl mx-auto">
           <h1
-            className="text-7xl md:text-8xl text-text mb-4 hover-scribble inline-block"
-            style={{ transform: 'rotate(2deg)' }}
+            className="text-4xl md:text-6xl text-text mb-6 font-medium"
+            style={{ fontFamily: '"Playfair Display", serif' }}
           >
-            Explore the <span className="text-accent underline decoration-dashed">Universe</span>
+            Insights & <span className="italic text-accent">Discoveries</span>
           </h1>
-          <p
-            className="text-3xl text-text-dim"
-            style={{ transform: 'rotate(-1deg)' }}
-          >
+          <p className="text-lg md:text-xl text-text-dim leading-relaxed mb-8">
             Articles covering quantum mechanics, astrophysics, particle physics,
-            and the fundamental forces that shape our universe. 🪐
+            and the fundamental forces that shape our universe.
           </p>
+          <div className="w-24 h-1 bg-accent mx-auto rounded-full" />
         </div>
-      </div>
-
-      <div
-        className="absolute hidden lg:block hover-scribble"
-        style={{
-          right: '8%',
-          bottom: '20%',
-          fontSize: '6rem',
-          color: 'var(--accent3)',
-          opacity: 0.5,
-          transform: 'rotate(-20deg)',
-        }}
-      >
-        Δx Δp ≥ ℏ/2
       </div>
     </section>
   );

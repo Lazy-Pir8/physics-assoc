@@ -39,31 +39,22 @@ export default function NewsletterPage() {
   }
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main className="min-h-screen" style={{ background: 'transparent' }}>
       {/* ── Hero ── */}
       <section
-        className="relative overflow-hidden border-b-4 border-dashed"
-        style={{ borderColor: 'var(--border)', minHeight: '40vh' }}
+        className="relative overflow-hidden flex items-center justify-center"
+        style={{ minHeight: '40vh' }}
       >
-        <div className="absolute inset-0 dot-grid" style={{ opacity: 0.3 }} />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-center" style={{ minHeight: '40vh' }}>
-          <div className="text-center max-w-2xl">
-            <h1 className="text-7xl md:text-8xl text-text mb-6 hover-scribble inline-block" style={{ transform: 'rotate(-2deg)' }}>
-              The <span className="text-accent underline decoration-wavy">Newsletter</span>
+        <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 text-center">
+          <div className="max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-6xl text-text mb-6 font-medium" style={{ fontFamily: '"Playfair Display", serif' }}>
+              The <span className="italic text-accent">Newsletter</span>
             </h1>
-            <p className="text-3xl text-text-dim" style={{ transform: 'rotate(1deg)' }}>
-              Read our beautifully crafted physics newsletters. Download the PDFs or read them directly in your browser. 📖
+            <p className="text-lg md:text-xl text-text-dim leading-relaxed mb-8">
+              Read our beautifully crafted physics newsletters. Download the PDFs or read them directly in your browser.
             </p>
+            <div className="w-24 h-1 bg-accent mx-auto rounded-full" />
           </div>
-        </div>
-
-        {/* Scribbles */}
-        <div className="absolute top-1/4 left-10 text-6xl text-accent2 opacity-40 hover-scribble" style={{ transform: 'rotate(-15deg)' }}>
-          ✉️
-        </div>
-        <div className="absolute bottom-1/4 right-20 text-5xl text-accent3 opacity-50 hover-scribble" style={{ transform: 'rotate(20deg)' }}>
-          λ
         </div>
       </section>
 
@@ -71,15 +62,16 @@ export default function NewsletterPage() {
       <section className="py-20 md:py-28" style={{ background: 'var(--bg-raised)' }}>
         <div className="max-w-5xl mx-auto px-5 md:px-8">
           
-          <h2 className="text-5xl text-accent2 mb-12 hover-scribble inline-block" style={{ transform: 'rotate(2deg)' }}>Past Issues</h2>
+          <h2 className="text-3xl text-text mb-12 font-medium" style={{ fontFamily: '"Playfair Display", serif' }}>
+            Past Issues
+          </h2>
 
           {loading ? (
              <div className="space-y-6">
              {[1, 2, 3].map((i) => (
                <div
                  key={i}
-                 className="h-32 border-4 border-dashed rounded-xl animate-pulse"
-                 style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}
+                 className="h-40 rounded-lg border border-border bg-bg-surface animate-pulse"
                />
              ))}
            </div>
@@ -88,18 +80,13 @@ export default function NewsletterPage() {
               {newsletters.map((newsletter, i) => (
                 <div
                   key={newsletter.id}
-                  className="p-6 border-4 border-dashed bg-bg hover-scribble shadow-[4px_4px_0_var(--border)]"
-                  style={{ 
-                    borderColor: 'var(--border)',
-                    transform: `rotate(${i % 2 === 0 ? 1 : -1}deg)`,
-                    borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
-                  }}
+                  className="p-8 rounded-lg border border-border bg-bg-surface hover:border-accent hover:shadow-lg transition-all duration-300 flex flex-col"
                 >
                   <div className="flex justify-between items-start mb-4">
-                    <span className="text-2xl text-accent font-bold">
+                    <span className="text-sm uppercase tracking-widest font-semibold text-accent">
                       {newsletter.issue || `Issue #${newsletters.length - i}`}
                     </span>
-                    <span className="text-xl text-text-muted">
+                    <span className="text-xs text-text-muted font-mono uppercase">
                       {new Date(newsletter.created_at).toLocaleDateString('en-US', {
                         month: 'short',
                         year: 'numeric',
@@ -108,42 +95,42 @@ export default function NewsletterPage() {
                   </div>
                   
                   <Link href={`/newsletter/${newsletter.slug}`}>
-                    <h3 className="text-4xl text-text mb-3 hover:text-accent2 transition-colors">
+                    <h3 
+                      className="text-2xl text-text mb-3 hover:text-accent transition-colors font-medium leading-snug"
+                      style={{ fontFamily: '"Playfair Display", serif' }}
+                    >
                       {newsletter.title}
                     </h3>
                   </Link>
                   
-                  <p className="text-2xl text-text-dim mb-6 line-clamp-2">
+                  <p className="text-sm text-text-dim mb-8 line-clamp-2 leading-relaxed">
                     {newsletter.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mt-auto">
+                  <div className="flex items-center justify-between mt-auto border-t border-border pt-4">
                     <Link
                       href={`/newsletter/${newsletter.slug}`}
-                      className="btn-accent text-xl py-1 px-4"
+                      className="text-sm font-semibold uppercase tracking-wider text-text hover:text-accent transition-colors"
                     >
-                      Read Now
+                      Read Now →
                     </Link>
                     <a
                       href={newsletter.file_url}
                       download
-                      className="text-xl text-accent3 underline decoration-dashed hover:text-accent transition-colors"
+                      className="text-xs font-mono text-text-muted hover:text-accent transition-colors"
                     >
-                      Download PDF ({formatBytes(newsletter.file_size_bytes)})
+                      PDF ({formatBytes(newsletter.file_size_bytes)})
                     </a>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div
-              className="text-center py-20 border-4 border-dashed rounded-[255px_15px_225px_15px] shadow-[4px_4px_0_var(--border)]"
-              style={{ borderColor: 'var(--border)', background: 'var(--bg)', transform: 'rotate(-1deg)' }}
-            >
-              <h3 className="text-5xl text-accent3 mb-4 hover-scribble inline-block">
-                No newsletters yet! 📮
+            <div className="text-center py-24 rounded-lg border border-border bg-bg-surface">
+              <h3 className="text-2xl text-text font-medium mb-4" style={{ fontFamily: '"Playfair Display", serif' }}>
+                No newsletters available
               </h3>
-              <p className="text-3xl text-text-dim">
+              <p className="text-text-dim">
                 We're currently working on our first issue. Check back soon!
               </p>
             </div>

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { socialLinks } from '@/constants';
 import Link from 'next/link';
@@ -7,10 +9,11 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative z-10"
+      className="relative z-10 border-t"
       style={{
-        background: 'var(--bg)',
-        borderTop: '4px dashed var(--border)',
+        background: 'var(--bg-surface)',
+        borderColor: 'var(--border)',
+        backdropFilter: 'blur(12px)',
       }}
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8">
@@ -19,20 +22,20 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-5">
             <h3
-              className="text-5xl text-accent2 hover-scribble inline-block mb-4"
-              style={{ transform: 'rotate(-2deg)' }}
+              className="text-2xl font-semibold mb-4"
+              style={{ fontFamily: '"Playfair Display", serif', color: 'var(--text)' }}
             >
               Physics Association
             </h3>
-            <p className="text-2xl text-text-dim mt-2">
+            <p className="text-text-dim mt-2 leading-relaxed max-w-sm">
               Promoting the beautiful language of physics at BITS Pilani.
-              A community of passionate nerds exploring the universe!
+              A community of passionate students exploring the universe.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-3 md:col-start-7">
-            <p className="text-3xl text-accent3 mb-4 underline decoration-wavy">
+            <p className="text-sm uppercase tracking-wider font-semibold text-text mb-4">
               Navigate
             </p>
             <ul className="space-y-3">
@@ -45,9 +48,9 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-2xl text-text hover:text-accent transition-colors hover-scribble inline-block"
+                    className="text-text-dim hover:text-accent transition-colors text-sm"
                   >
-                    ➔ {item.label}
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -56,7 +59,7 @@ export default function Footer() {
 
           {/* Social */}
           <div className="md:col-span-3">
-            <p className="text-3xl text-accent mb-4 underline decoration-wavy">
+            <p className="text-sm uppercase tracking-wider font-semibold text-text mb-4">
               Connect
             </p>
             <div className="flex flex-wrap gap-4">
@@ -68,14 +71,21 @@ export default function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 flex items-center justify-center text-3xl hover-scribble shadow-[3px_3px_0_var(--border)]"
+                    className="w-10 h-10 flex items-center justify-center text-xl transition-colors rounded border"
                     style={{
-                      border: '2px dashed var(--border)',
+                      borderColor: 'var(--border)',
                       color: 'var(--text-dim)',
-                      borderRadius: '50% 40% 50% 40%',
-                      background: 'var(--bg-surface)'
+                      background: 'transparent'
                     }}
                     aria-label={social.name}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.color = 'var(--accent)';
+                      e.currentTarget.style.borderColor = 'var(--accent)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.color = 'var(--text-dim)';
+                      e.currentTarget.style.borderColor = 'var(--border)';
+                    }}
                   >
                     <Icon />
                   </a>
@@ -87,14 +97,14 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div
-          className="py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center text-xl text-text-muted"
-          style={{ borderTop: '2px dashed var(--rule)' }}
+          className="py-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-center text-sm text-text-muted border-t"
+          style={{ borderColor: 'var(--rule)' }}
         >
           <p>
-            © {currentYear} Physics Association, BITS Pilani.
+            © {currentYear} Physics Association, BITS Pilani. All rights reserved.
           </p>
-          <p className="hover-scribble">
-            Made with ☕ and <span className="text-accent3">math</span>.
+          <p>
+            Designed with <span style={{ color: 'var(--accent3)' }}>♥</span> for science.
           </p>
         </div>
       </div>

@@ -20,40 +20,34 @@ export default function ArticleCard({
   url,
 }: ArticleCardProps) {
   return (
-    <article className="group flex flex-col hover-scribble">
+    <article className="group flex flex-col h-full rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl bg-bg-surface border border-border">
       <Link
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="block relative bg-white p-3 pb-8 shadow-md transition-transform duration-300 group-hover:scale-105"
-        style={{
-          transform: `rotate(${Math.random() > 0.5 ? 2 : -2}deg)`,
-        }}
+        className="block relative aspect-[4/3] overflow-hidden"
       >
-        {/* Tape piece */}
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-white/60 backdrop-blur-sm shadow-sm z-10" style={{ transform: 'rotate(-3deg)' }} />
-
-        <div className="relative aspect-[4/3] overflow-hidden border-2 border-dashed border-gray-300">
-          <Image
-            src={image}
-            alt={title}
-            fill
-            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-          />
-        </div>
-        
-        <p className="absolute bottom-1 right-2 text-black text-xl">
-          By {author}
-        </p>
+        <Image
+          src={image}
+          alt={title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </Link>
 
-      <div className="mt-6 flex flex-col items-center text-center px-2">
+      <div className="p-6 flex flex-col flex-1">
+        <p className="text-xs uppercase tracking-widest text-text-muted mb-2 font-medium">
+          By {author}
+        </p>
+        
         <Link href={url} target="_blank" rel="noopener noreferrer">
-          <h3 className="text-3xl text-accent2 mb-3 leading-tight group-hover:text-accent transition-colors">
+          <h3 className="text-xl md:text-2xl text-text mb-3 leading-tight font-semibold group-hover:text-accent transition-colors" style={{ fontFamily: '"Playfair Display", serif' }}>
             {title}
           </h3>
         </Link>
-        <p className="text-xl text-text-dim line-clamp-3 mb-4">
+        
+        <p className="text-sm text-text-dim line-clamp-3 mb-6 flex-1">
           {description}
         </p>
         
@@ -61,9 +55,9 @@ export default function ArticleCard({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-2xl text-text underline decoration-wavy decoration-accent hover:text-accent transition-colors"
+          className="inline-block text-sm font-semibold text-accent hover:text-accent-hover transition-colors uppercase tracking-wider"
         >
-          Read Article
+          Read Article →
         </Link>
       </div>
     </article>

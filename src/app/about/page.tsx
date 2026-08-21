@@ -9,10 +9,10 @@ export const metadata = {
 
 export default function About() {
   const values = [
-    { num: '01.', title: 'Innovation', text: 'Pushing the boundaries of physics education through modern content and engaging discussions.' },
-    { num: '02.', title: 'Community', text: 'Building a vibrant community of physics enthusiasts at BITS Pilani.' },
-    { num: '03.', title: 'Excellence', text: 'Striving for the highest quality in our articles, events, and interactions.' },
-    { num: '04.', title: 'Accessibility', text: 'Making complex physics concepts accessible to everyone, regardless of background.' },
+    { num: '01', title: 'Innovation', text: 'Pushing the boundaries of physics education through modern content and engaging discussions.' },
+    { num: '02', title: 'Community', text: 'Building a vibrant community of physics enthusiasts at BITS Pilani.' },
+    { num: '03', title: 'Excellence', text: 'Striving for the highest quality in our articles, events, and interactions.' },
+    { num: '04', title: 'Accessibility', text: 'Making complex physics concepts accessible to everyone, regardless of background.' },
   ];
 
   const offerings = [
@@ -25,75 +25,55 @@ export default function About() {
     <main className="min-h-screen">
       {/* ── Hero ── */}
       <section
-        className="relative overflow-hidden border-b-4 border-dashed"
-        style={{ background: 'var(--bg)', minHeight: '50vh', borderColor: 'var(--border)' }}
+        className="relative overflow-hidden flex items-center"
+        style={{ minHeight: '50vh', background: 'transparent' }}
       >
-        <div className="absolute inset-0 dot-grid" style={{ opacity: 0.5 }} />
-
-        {/* Scribbles */}
-        <div className="absolute top-1/4 right-10 text-6xl text-accent2 opacity-50 hover-scribble" style={{ transform: 'rotate(15deg)' }}>
-          F = ma
-        </div>
-        <div className="absolute bottom-10 left-20 text-5xl text-accent3 opacity-40 hover-scribble" style={{ transform: 'rotate(-10deg)' }}>
-          ∇ × E = -∂B/∂t
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 flex items-center" style={{ minHeight: '50vh' }}>
-          <div className="text-center w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8">
+          <div className="max-w-3xl">
             <h1
-              className="text-7xl md:text-8xl text-text hover-scribble inline-block"
-              style={{ transform: 'rotate(-2deg)' }}
+              className="text-4xl md:text-6xl text-text mb-6 leading-tight"
+              style={{ fontFamily: '"Playfair Display", serif' }}
             >
-              Promoting the beautiful <br/>
-              language of <span className="text-accent underline decoration-wavy">physics</span>
+              Promoting the beautiful language of <span className="text-accent italic">physics</span>
             </h1>
+            <div className="w-24 h-1 bg-accent rounded-full" />
           </div>
         </div>
       </section>
 
       {/* ── Mission ── */}
-      <section style={{ background: 'var(--bg-raised)', borderColor: 'var(--border)' }} className="border-b-4 border-dashed">
+      <section style={{ background: 'var(--bg-raised)' }}>
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             
-            <div className="order-2 md:order-1 relative group">
-               <div
-                className="relative overflow-hidden bg-white p-4 pb-16 shadow-xl hover-scribble"
-                style={{
-                  transform: 'rotate(-3deg)',
-                  transition: 'transform 0.3s',
-                }}
-              >
-                <div className="relative aspect-[4/5] border-2 border-dashed border-gray-400">
-                  <Image
-                    src="https://raw.githubusercontent.com/bitsphyassoc/bitsphyassoc.github.io/main/assets/images/feature-image.jpg"
-                    alt="Physics Association Team"
-                    fill
-                    className="object-cover sepia-[.3]"
-                  />
-                </div>
-                <p className="absolute bottom-4 left-0 w-full text-center text-black text-2xl">
-                  Our amazing team!
-                </p>
+            <div className="order-2 md:order-1 relative rounded-lg overflow-hidden shadow-2xl border border-border">
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="https://raw.githubusercontent.com/bitsphyassoc/bitsphyassoc.github.io/main/assets/images/feature-image.jpg"
+                  alt="Physics Association Team"
+                  fill
+                  className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                />
               </div>
-              <div className="absolute -top-4 right-1/4 w-20 h-8 bg-accent/40 backdrop-blur-sm" style={{ transform: 'rotate(12deg)' }} />
             </div>
 
             <div className="order-1 md:order-2 flex flex-col">
-              <h2 className="text-6xl text-accent3 mb-8 hover-scribble" style={{ transform: 'rotate(1deg)' }}>Our Mission</h2>
+              <h2 className="text-3xl md:text-4xl text-text mb-8 font-medium" style={{ fontFamily: '"Playfair Display", serif' }}>
+                Our Mission
+              </h2>
               
-              <div className="space-y-6 text-3xl text-text-dim leading-relaxed">
+              <div className="space-y-6 text-lg text-text-dim leading-relaxed">
                 <p>
-                  We are a bunch of passionate nerds trying to promote the beautiful language of
+                  We are a passionate group of students dedicated to promoting the beautiful language of
                   physics in all of its true glory. 
                 </p>
                 <p>
                   Based at BITS Pilani, we provide quality content through our blog, engaging
-                  Instagram posts, and interactive events.
+                  social media posts, and interactive events designed to spark curiosity and wonder.
                 </p>
                 <p>
                   Whether you're interested in quantum computing, cosmology, particle physics,
-                  or any other field — <span className="text-accent underline decoration-dashed">we have something for you!</span>
+                  or any other field — we have something tailored just for you.
                 </p>
               </div>
             </div>
@@ -103,29 +83,30 @@ export default function About() {
       </section>
 
       {/* ── Values ── */}
-      <section style={{ background: 'var(--bg)', borderColor: 'var(--border)' }} className="border-b-4 border-dashed">
-        <div className="absolute inset-0 dot-grid" style={{ opacity: 0.3 }} />
+      <section style={{ background: 'transparent' }}>
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 relative z-10">
           
-          <h2 className="text-6xl text-center text-accent2 mb-16 hover-scribble" style={{ transform: 'rotate(-1deg)' }}>Our Values</h2>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl text-text mb-4 font-medium" style={{ fontFamily: '"Playfair Display", serif' }}>
+              Our Values
+            </h2>
+            <div className="w-24 h-1 bg-accent mx-auto rounded-full" />
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-8">
             {values.map((v, i) => (
               <div
                 key={v.num}
-                className="p-8 border-4 border-dashed rounded-3xl hover-scribble shadow-[8px_8px_0_var(--border)] bg-bg-raised"
-                style={{ 
-                  borderColor: `var(--accent${i === 0 ? '' : i === 1 ? '2' : i === 2 ? '3' : ''})`,
-                  transform: `rotate(${i % 2 === 0 ? 1 : -1}deg)` 
-                }}
+                className="p-8 rounded-xl border transition-colors hover:border-accent bg-bg-surface"
+                style={{ borderColor: 'var(--border)' }}
               >
-                <div className="flex items-start gap-4">
-                  <span className="text-4xl" style={{ color: `var(--accent${i === 0 ? '' : i === 1 ? '2' : i === 2 ? '3' : ''})` }}>
+                <div className="flex items-start gap-6">
+                  <span className="text-3xl font-light" style={{ color: `var(--accent${i === 0 ? '' : i === 1 ? '2' : i === 2 ? '3' : ''})`, fontFamily: '"Playfair Display", serif' }}>
                     {v.num}
                   </span>
                   <div>
-                    <h3 className="text-4xl text-text mb-2">{v.title}</h3>
-                    <p className="text-2xl text-text-dim">
+                    <h3 className="text-xl font-semibold text-text mb-2">{v.title}</h3>
+                    <p className="text-base text-text-dim leading-relaxed">
                       {v.text}
                     </p>
                   </div>
@@ -140,38 +121,43 @@ export default function About() {
       <section style={{ background: 'var(--bg-raised)' }}>
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 text-center">
           
-          <h2 className="text-6xl text-text mb-16 hover-scribble" style={{ transform: 'rotate(2deg)' }}>What We Offer</h2>
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-4xl text-text mb-4 font-medium" style={{ fontFamily: '"Playfair Display", serif' }}>
+              What We Offer
+            </h2>
+            <div className="w-24 h-1 bg-accent2 mx-auto rounded-full" />
+          </div>
 
-          <div className="flex flex-wrap justify-center gap-10">
+          <div className="grid md:grid-cols-3 gap-8">
             {offerings.map((item, i) => (
               <div 
                 key={i} 
-                className="w-full md:w-80 p-8 shadow-xl hover-scribble flex flex-col items-center"
-                style={{
-                  background: item.color,
-                  color: 'var(--bg)',
-                  transform: `rotate(${i === 1 ? -3 : 2}deg)`,
-                  borderRadius: '2px 15px 4px 20px',
-                }}
+                className="p-8 rounded-xl border border-border shadow-lg flex flex-col items-center bg-bg-surface transition-transform hover:-translate-y-1"
               >
-                <h3 className="text-4xl mb-4 font-bold">{item.title}</h3>
-                <p className="text-2xl mb-8 flex-1">{item.text}</p>
+                <div 
+                  className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
+                  style={{ background: `${item.color}20`, color: item.color }}
+                >
+                  <span className="text-2xl font-bold font-serif">{i + 1}</span>
+                </div>
+                <h3 className="text-xl font-semibold text-text mb-4">{item.title}</h3>
+                <p className="text-base text-text-dim mb-8 flex-1 leading-relaxed">{item.text}</p>
                 
                 {item.external ? (
                   <a
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-2xl underline decoration-wavy font-bold"
+                    className="text-sm font-semibold uppercase tracking-wider hover:text-accent transition-colors text-text"
                   >
-                    {item.linkLabel} ➔
+                    {item.linkLabel} →
                   </a>
                 ) : (
                   <Link
                     href={item.link}
-                    className="text-2xl underline decoration-wavy font-bold"
+                    className="text-sm font-semibold uppercase tracking-wider hover:text-accent transition-colors text-text"
                   >
-                    {item.linkLabel} ➔
+                    {item.linkLabel} →
                   </Link>
                 )}
               </div>

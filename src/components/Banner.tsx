@@ -30,85 +30,91 @@ export default function Banner() {
   return (
     <section
       className="relative overflow-hidden flex flex-col justify-center"
-      style={{ minHeight: 'calc(100vh - 80px)', background: 'var(--bg)' }}
+      style={{ minHeight: 'calc(100vh - 80px)' }}
     >
-      <div className="absolute inset-0 dot-grid" style={{ opacity: 0.5 }} />
-
-      {/* Decorative scribbles */}
+      {/* Decorative math symbols - clean and subtle */}
       <div
-        className="absolute select-none hidden lg:block hover-scribble"
+        className="absolute select-none hidden lg:block font-mono"
         style={{
           top: '20%',
-          right: '15%',
-          fontSize: '3rem',
-          color: 'var(--accent2)',
-          opacity: 0.6,
-          transform: 'rotate(12deg)',
+          right: '10%',
+          fontSize: '1rem',
+          color: 'var(--text-muted)',
+          opacity: 0.3,
+          letterSpacing: '0.1em',
         }}
       >
         E = mc²
       </div>
 
       <div
-        className="absolute select-none hidden lg:block hover-scribble"
+        className="absolute select-none hidden lg:block font-mono"
         style={{
-          bottom: '15%',
+          bottom: '20%',
           left: '10%',
-          fontSize: '4rem',
-          color: 'var(--accent3)',
-          opacity: 0.5,
-          transform: 'rotate(-15deg)',
+          fontSize: '1rem',
+          color: 'var(--text-muted)',
+          opacity: 0.3,
+          letterSpacing: '0.1em',
         }}
       >
-        ∫ f(x) dx
+        iℏ ∂ψ/∂t = Hψ
       </div>
 
       {/* Main content */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full">
         <div className="max-w-4xl mx-auto text-center" style={{ padding: '8vh 0' }}>
           
-          <h1 className="text-accent mb-8" style={{ fontSize: 'var(--title-size, 4rem)', lineHeight: 1.1, transform: 'rotate(-2deg)' }}>
-            Physics Association <br/>
-            <span className="text-text" style={{ fontSize: '0.7em' }}>@ BITS Pilani</span>
+          <h1 
+            className="mb-8" 
+            style={{ 
+              fontFamily: '"Playfair Display", serif',
+              fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+              lineHeight: 1.1,
+              color: 'var(--text)'
+            }}
+          >
+            Explore the <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>Universe</span>
           </h1>
 
           <div
             className="p-8 md:p-12"
             style={{
-              border: '3px dashed var(--border)',
-              borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
-              background: 'var(--bg-raised)',
-              transform: 'rotate(1deg)',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border)',
+              borderRadius: '8px',
+              backdropFilter: 'blur(8px)',
             }}
           >
             <div
               style={{
-                transition: 'opacity 0.3s ease, transform 0.3s ease',
+                transition: 'opacity 0.5s ease',
                 opacity: visible ? 1 : 0,
-                transform: visible ? 'scale(1)' : 'scale(0.95)',
               }}
             >
-              <blockquote className="mb-4">
+              <blockquote className="mb-6">
                 <p
-                  className="text-text"
                   style={{
-                    fontSize: 'clamp(2rem, 4vw, 3.5rem)',
-                    lineHeight: 1.2,
+                    fontFamily: '"Playfair Display", serif',
+                    fontSize: 'clamp(1.5rem, 3vw, 2.2rem)',
+                    fontStyle: 'italic',
+                    lineHeight: 1.4,
+                    color: 'var(--text-dim)',
                   }}
                 >
                   "{q.text}"
                 </p>
               </blockquote>
               <p
-                className="text-accent2 text-2xl"
-                style={{ textAlign: 'right' }}
+                className="font-medium tracking-wide uppercase text-sm"
+                style={{ color: 'var(--accent)' }}
               >
                 — {q.author}
               </p>
             </div>
           </div>
 
-          {/* Quote dots (chalk dashes) */}
+          {/* Quote dots */}
           <div className="flex justify-center gap-3 mt-12">
             {quotes.map((_, i) => (
               <button
@@ -116,11 +122,10 @@ export default function Banner() {
                 onClick={() => go(i)}
                 className="transition-all duration-300"
                 style={{
-                  width: i === qi ? '30px' : '15px',
-                  height: '4px',
+                  width: i === qi ? '32px' : '8px',
+                  height: '8px',
                   background: i === qi ? 'var(--accent)' : 'var(--border)',
-                  borderRadius: '10px',
-                  transform: `rotate(${i % 2 === 0 ? '2deg' : '-2deg'})`,
+                  borderRadius: '4px',
                 }}
                 aria-label={`Quote ${i + 1}`}
               />

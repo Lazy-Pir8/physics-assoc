@@ -12,68 +12,61 @@ interface BlogCardProps {
 export default function BlogCard({ article }: BlogCardProps) {
   const formattedDate = new Date(article.created_at).toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'short',
+    month: 'long',
     day: 'numeric',
   });
 
   return (
-    <article className="article-entry group hover-scribble">
-      <div className="flex flex-col sm:flex-row gap-6">
-        
-        {/* Sketchy image frame */}
-        {article.cover_image && (
-          <Link
-            href={`/blog/${article.slug}`}
-            className="flex-shrink-0 relative overflow-hidden bg-white p-2 shadow-md transition-transform duration-300 group-hover:scale-105"
-            style={{
-              width: '160px',
-              height: '120px',
-              transform: 'rotate(-2deg)',
-            }}
-          >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-4 bg-white/50 backdrop-blur-sm z-10" style={{ transform: 'rotate(5deg)' }} />
-            <div className="relative w-full h-full border-2 border-dashed border-gray-300 overflow-hidden">
-              <Image
-                src={article.cover_image}
-                alt={article.title}
-                fill
-                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-              />
-            </div>
-          </Link>
-        )}
+    <article className="group p-6 rounded-lg border border-border bg-bg-surface transition-all duration-300 hover:border-accent hover:shadow-lg flex flex-col md:flex-row gap-8">
+      {article.cover_image && (
+        <Link
+          href={`/blog/${article.slug}`}
+          className="flex-shrink-0 relative overflow-hidden rounded w-full md:w-64 h-48 md:h-auto"
+        >
+          <Image
+            src={article.cover_image}
+            alt={article.title}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </Link>
+      )}
 
-        <div className="flex-1 min-w-0 flex flex-col justify-center">
-          
-          <div className="flex items-center gap-4 mb-2">
-            <span className="text-xl text-accent underline decoration-wavy">
-              By {article.author}
-            </span>
-            <span className="text-xl text-text-muted">
-              {formattedDate}
-            </span>
-          </div>
-
-          <Link href={`/blog/${article.slug}`}>
-            <h3 className="text-4xl text-text mb-2 line-clamp-2 transition-colors group-hover:text-accent2">
-              {article.title}
-            </h3>
-          </Link>
-
-          <p className="text-2xl text-text-dim line-clamp-2 mb-4">
-            {article.excerpt}
-          </p>
-
-          {article.tags && article.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-auto">
-              {article.tags.slice(0, 3).map((tag) => (
-                <span key={tag} className="tag text-xl">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
+      <div className="flex-1 flex flex-col justify-center">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
+          <span className="text-xs uppercase tracking-widest font-semibold text-accent">
+            {article.author}
+          </span>
+          <span className="text-xs text-text-muted">
+            •
+          </span>
+          <span className="text-xs text-text-muted uppercase tracking-wider">
+            {formattedDate}
+          </span>
         </div>
+
+        <Link href={`/blog/${article.slug}`}>
+          <h3 
+            className="text-2xl text-text mb-4 font-semibold group-hover:text-accent transition-colors leading-snug"
+            style={{ fontFamily: '"Playfair Display", serif' }}
+          >
+            {article.title}
+          </h3>
+        </Link>
+
+        <p className="text-base text-text-dim line-clamp-2 mb-6 leading-relaxed">
+          {article.excerpt}
+        </p>
+
+        {article.tags && article.tags.length > 0 && (
+          <div className="flex flex-wrap gap-2 mt-auto">
+            {article.tags.slice(0, 3).map((tag) => (
+               <span key={tag} className="text-xs font-mono px-2 py-1 bg-border/20 rounded text-text-muted border border-border">
+                 {tag}
+               </span>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );

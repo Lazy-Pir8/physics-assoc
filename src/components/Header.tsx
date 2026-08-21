@@ -29,30 +29,31 @@ export default function Header() {
     <header
       className="sticky top-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? 'var(--bg)' : 'transparent',
-        borderBottom: scrolled ? '2px dashed var(--border)' : '2px dashed transparent',
+        background: scrolled ? 'var(--bg-surface)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(12px)' : 'none',
+        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
       }}
     >
-      <nav className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Hand-drawn Logo */}
-          <Link href="/" className="flex flex-col items-start group hover-scribble">
+      <nav className="max-w-[1400px] mx-auto px-5 md:px-8">
+        <div className="flex items-center justify-between h-24">
+          
+          {/* Left: Logo */}
+          <Link href="/" className="flex items-baseline gap-2 group w-1/4">
             <span
-              className="text-4xl text-accent"
-              style={{ lineHeight: 0.8 }}
+              className="text-2xl md:text-3xl font-medium tracking-tight transition-colors group-hover:text-accent"
+              style={{ fontFamily: '"Playfair Display", serif' }}
             >
               Physics
             </span>
             <span
-              className="text-2xl text-text-dim"
-              style={{ marginLeft: '1rem', transform: 'rotate(-2deg)' }}
+              className="text-[0.65rem] md:text-xs font-sans uppercase tracking-[0.2em] text-text-muted font-semibold"
             >
               Assoc.
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-6">
+          {/* Center: Desktop nav */}
+          <div className="hidden md:flex flex-1 justify-center items-center gap-6">
             {navigationLinks.map((link) => (
               <Link
                 key={link.label}
@@ -68,39 +69,37 @@ export default function Header() {
             ))}
           </div>
 
-          {/* Right cluster */}
-          <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover-scribble"
-                    style={{ color: 'var(--text-dim)', fontSize: '1.5rem' }}
-                    aria-label={social.name}
-                  >
-                    <Icon />
-                  </a>
-                );
-              })}
-            </div>
+          {/* Right: Social & Controls */}
+          <div className="hidden md:flex w-1/4 justify-end items-center gap-4">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-muted hover:text-text transition-colors"
+                  style={{ fontSize: '1.1rem' }}
+                  aria-label={social.name}
+                >
+                  <Icon />
+                </a>
+              );
+            })}
 
-            <div className="rule-v h-8" />
+            <div className="rule-v h-6 mx-2" />
             <ThemeToggle />
           </div>
 
           {/* Mobile controls */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="md:hidden flex items-center justify-end w-1/4 gap-4">
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex items-center justify-center hover-scribble"
-              style={{ color: 'var(--text)', fontSize: '2rem' }}
+              className="flex items-center justify-center text-text-dim hover:text-accent transition-colors"
+              style={{ fontSize: '1.5rem' }}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -113,19 +112,19 @@ export default function Header() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div
-          className="md:hidden"
+          className="md:hidden border-b"
           style={{
-            background: 'var(--bg)',
-            borderTop: '2px dashed var(--border)',
-            borderBottom: '2px dashed var(--border)',
+            background: 'var(--bg-surface)',
+            backdropFilter: 'blur(12px)',
+            borderColor: 'var(--border)',
           }}
         >
           <div className="px-5 py-6 flex flex-col gap-2">
-            {navigationLinks.map((link, i) => (
+            {navigationLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="py-2 text-2xl hover-scribble block w-fit"
+                className="py-3 text-sm font-semibold uppercase tracking-widest border-b border-border/50"
                 style={{
                   color: isActive(link.href) ? 'var(--accent)' : 'var(--text)',
                 }}
@@ -133,15 +132,12 @@ export default function Header() {
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
               >
-                {isActive(link.href) ? '→ ' : ''}{link.label}
+                {link.label}
               </Link>
             ))}
           </div>
 
-          <div
-            className="px-5 py-6 flex items-center gap-6"
-            style={{ borderTop: '2px dashed var(--rule)' }}
-          >
+          <div className="px-5 pb-8 pt-2 flex items-center gap-6">
             {socialLinks.map((social) => {
               const Icon = social.icon;
               return (
@@ -150,8 +146,8 @@ export default function Header() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover-scribble"
-                  style={{ color: 'var(--text-dim)', fontSize: '2rem' }}
+                  className="text-text-dim hover:text-accent transition-colors"
+                  style={{ fontSize: '1.5rem' }}
                   aria-label={social.name}
                 >
                   <Icon />
