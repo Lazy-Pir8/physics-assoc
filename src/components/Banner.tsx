@@ -1,89 +1,132 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { quotes } from '@/constants';
 
 export default function Banner() {
-  const [currentQuote, setCurrentQuote] = useState(0);
+  const [qi, setQi] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  const go = useCallback(
+    (next: number) => {
+      setVisible(false);
+      setTimeout(() => {
+        setQi(next);
+        setVisible(true);
+      }, 300);
+    },
+    [],
+  );
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentQuote((prev) => (prev + 1) % quotes.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+    const id = setInterval(() => {
+      go((qi + 1) % quotes.length);
+    }, 7000);
+    return () => clearInterval(id);
+  }, [qi, go]);
 
-  const nextQuote = () => {
-    setCurrentQuote((prev) => (prev + 1) % quotes.length);
-  };
-
-  const prevQuote = () => {
-    setCurrentQuote((prev) => (prev - 1 + quotes.length) % quotes.length);
-  };
-
-  const quote = quotes[currentQuote];
+  const q = quotes[qi];
 
   return (
-    <section className="relative h-96 bg-gradient-to-br from-prussian to-black flex items-center justify-center overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+    <section
+      className="relative overflow-hidden flex flex-col justify-center"
+      style={{ minHeight: 'calc(100vh - 80px)', background: 'var(--bg)' }}
+    >
+      <div className="absolute inset-0 dot-grid" style={{ opacity: 0.5 }} />
 
-      {/* Quote Container */}
-      <div className="relative z-10 text-center max-w-4xl px-4">
-        <h2 className="text-4xl md:text-5xl font-bold text-amber-50 mb-4">
-          {quote.text}
-        </h2>
-        <p className="text-xl text-gray-400 italic mb-8">— {quote.author}</p>
-
-        <div className="flex flex-col items-center gap-4">
-          <h3 className="text-2xl">
-            <span className="text-orange font-bold">PHYSICS ASSOCIATION</span>
-          </h3>
-          <h4 className="text-xl text-white font-semibold">BITS PILANI</h4>
-        </div>
+      {/* Decorative scribbles */}
+      <div
+        className="absolute select-none hidden lg:block hover-scribble"
+        style={{
+          top: '20%',
+          right: '15%',
+          fontSize: '3rem',
+          color: 'var(--accent2)',
+          opacity: 0.6,
+          transform: 'rotate(12deg)',
+        }}
+      >
+        E = mc²
       </div>
 
-      {/* Navigation Buttons */}
-      <button
-        onClick={prevQuote}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-orange hover:bg-orange/80 text-white p-2 rounded-full transition-colors"
-        aria-label="Previous quote"
+      <div
+        className="absolute select-none hidden lg:block hover-scribble"
+        style={{
+          bottom: '15%',
+          left: '10%',
+          fontSize: '4rem',
+          color: 'var(--accent3)',
+          opacity: 0.5,
+          transform: 'rotate(-15deg)',
+        }}
       >
-        <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fillRule="evenodd"
-            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-            clipRule="evenodd"
-          />
-        </svg>
-      </button>
+        ∫ f(x) dx
+      </div>
 
-      <button
-        onClick={nextQuote}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-orange hover:bg-orange/80 text-white p-2 rounded-full transition-colors"
-        aria-label="Next quote"
-      >
-        <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-          <path
-            fillRule="evenodd"
-            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-            clipRule="evenodd"
-          />
-        </svg>
-      </button>
+      {/* Main content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full">
+        <div className="max-w-4xl mx-auto text-center" style={{ padding: '8vh 0' }}>
+          
+          <h1 className="text-accent mb-8" style={{ fontSize: 'var(--title-size, 4rem)', lineHeight: 1.1, transform: 'rotate(-2deg)' }}>
+            Physics Association <br/>
+            <span className="text-text" style={{ fontSize: '0.7em' }}>@ BITS Pilani</span>
+          </h1>
 
-      {/* Dots */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
-        {quotes.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentQuote(index)}
-            className={`h-2 rounded-full transition-all ${
-              index === currentQuote ? 'bg-orange w-6' : 'bg-prussian w-2'
-            }`}
-            aria-label={`Quote ${index + 1}`}
-          />
-        ))}
+          <div
+            className="p-8 md:p-12"
+            style={{
+              border: '3px dashed var(--border)',
+              borderRadius: '255px 15px 225px 15px / 15px 225px 15px 255px',
+              background: 'var(--bg-raised)',
+              transform: 'rotate(1deg)',
+            }}
+          >
+            <div
+              style={{
+                transition: 'opacity 0.3s ease, transform 0.3s ease',
+                opacity: visible ? 1 : 0,
+                transform: visible ? 'scale(1)' : 'scale(0.95)',
+              }}
+            >
+              <blockquote className="mb-4">
+                <p
+                  className="text-text"
+                  style={{
+                    fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  "{q.text}"
+                </p>
+              </blockquote>
+              <p
+                className="text-accent2 text-2xl"
+                style={{ textAlign: 'right' }}
+              >
+                — {q.author}
+              </p>
+            </div>
+          </div>
+
+          {/* Quote dots (chalk dashes) */}
+          <div className="flex justify-center gap-3 mt-12">
+            {quotes.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => go(i)}
+                className="transition-all duration-300"
+                style={{
+                  width: i === qi ? '30px' : '15px',
+                  height: '4px',
+                  background: i === qi ? 'var(--accent)' : 'var(--border)',
+                  borderRadius: '10px',
+                  transform: `rotate(${i % 2 === 0 ? '2deg' : '-2deg'})`,
+                }}
+                aria-label={`Quote ${i + 1}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

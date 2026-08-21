@@ -1,41 +1,76 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { socialLinks, navigationLinks } from '@/constants';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-sm border-b border-prussian">
-      <nav className="container mx-auto px-4 py-4">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
-            <h2 className="text-2xl font-bold">
-              <span className="text-orange">Physics</span>
-              <span className="text-white"> Association</span>
-            </h2>
+    <header
+      className="sticky top-0 z-50 transition-all duration-300"
+      style={{
+        background: scrolled ? 'var(--bg)' : 'transparent',
+        borderBottom: scrolled ? '2px dashed var(--border)' : '2px dashed transparent',
+      }}
+    >
+      <nav className="max-w-7xl mx-auto px-5 md:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Hand-drawn Logo */}
+          <Link href="/" className="flex flex-col items-start group hover-scribble">
+            <span
+              className="text-4xl text-accent"
+              style={{ lineHeight: 0.8 }}
+            >
+              Physics
+            </span>
+            <span
+              className="text-2xl text-text-dim"
+              style={{ marginLeft: '1rem', transform: 'rotate(-2deg)' }}
+            >
+              Assoc.
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <ul className="flex gap-6">
-              {navigationLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-alabaster hover:text-orange transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center gap-6">
+            {navigationLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="nav-link"
+                data-active={isActive(link.href) ? 'true' : undefined}
+                {...(link.href.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-            {/* Social Icons */}
-            <div className="flex gap-4">
+          {/* Right cluster */}
+          <div className="hidden md:flex items-center gap-4">
+            <div className="flex items-center gap-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -44,7 +79,8 @@ export default function Header() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-alabaster hover:text-orange transition-colors text-xl"
+                    className="hover-scribble"
+                    style={{ color: 'var(--text-dim)', fontSize: '1.5rem' }}
                     aria-label={social.name}
                   >
                     <Icon />
@@ -52,78 +88,79 @@ export default function Header() {
                 );
               })}
             </div>
+
+            <div className="rule-v h-8" />
+            <ThemeToggle />
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden text-gray-300 hover:text-accent"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          {/* Mobile controls */}
+          <div className="md:hidden flex items-center gap-4">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="flex items-center justify-center hover-scribble"
+              style={{ color: 'var(--text)', fontSize: '2rem' }}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
             >
-              {mobileOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {mobileOpen && (
-          <div className="md:hidden mt-4 pb-2 border-t border-prussian pt-4">
-            <ul className="flex flex-col gap-4">
-              {navigationLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-alabaster hover:text-orange transition-colors block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex gap-5 mt-6">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-alabaster hover:text-orange transition-colors text-xl"
-                    aria-label={social.name}
-                  >
-                    <Icon />
-                  </a>
-                );
-              })}
-            </div>
+              {mobileOpen ? '✕' : '☰'}
+            </button>
           </div>
-        )}
+        </div>
       </nav>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div
+          className="md:hidden"
+          style={{
+            background: 'var(--bg)',
+            borderTop: '2px dashed var(--border)',
+            borderBottom: '2px dashed var(--border)',
+          }}
+        >
+          <div className="px-5 py-6 flex flex-col gap-2">
+            {navigationLinks.map((link, i) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="py-2 text-2xl hover-scribble block w-fit"
+                style={{
+                  color: isActive(link.href) ? 'var(--accent)' : 'var(--text)',
+                }}
+                {...(link.href.startsWith('http')
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {isActive(link.href) ? '→ ' : ''}{link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div
+            className="px-5 py-6 flex items-center gap-6"
+            style={{ borderTop: '2px dashed var(--rule)' }}
+          >
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover-scribble"
+                  style={{ color: 'var(--text-dim)', fontSize: '2rem' }}
+                  aria-label={social.name}
+                >
+                  <Icon />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

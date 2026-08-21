@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
-import { Header, Footer, ParticleBackground } from '@/components';
+import { Header, Footer, ThemeProvider } from '@/components';
 
 export const metadata: Metadata = {
   title: 'Physics Association | BITS Pilani',
@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -41,28 +41,36 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Slackside+One&display=swap"
           rel="stylesheet"
         />
-      </head>
-      <body className="bg-black text-white font-poppins antialiased">
-        <Toaster
-          position="top-right"
-          containerStyle={{ top: 90, zIndex: 9999 }}
-          toastOptions={{
-            duration: 4500,
-            style: {
-              background: '#14213d',
-              color: '#fff',
-              border: '1px solid rgba(252, 163, 17, 0.3)',
-              maxWidth: '420px',
-            },
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('pa-theme');var d=window.matchMedia('(prefers-color-scheme:dark)').matches;var v=t||(d?'dark':'light');if(v==='light')document.documentElement.classList.add('light');}catch(e){}})();`,
           }}
         />
-        <ParticleBackground />
-        <Header />
-        <main className="min-h-screen relative z-10">{children}</main>
-        <Footer />
+      </head>
+      <body className="antialiased">
+        <ThemeProvider>
+          <Toaster
+            position="top-right"
+            containerStyle={{ top: 80, zIndex: 9999 }}
+            toastOptions={{
+              duration: 4500,
+              style: {
+                background: 'var(--bg-raised)',
+                color: 'var(--text)',
+                border: '2px dashed var(--border)',
+                maxWidth: '420px',
+                fontFamily: '"Slackside One", cursive',
+                fontSize: '1.25rem',
+              },
+            }}
+          />
+          <Header />
+          <main className="relative">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

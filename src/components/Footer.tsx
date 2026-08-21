@@ -6,48 +6,60 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-prussian/50 backdrop-blur-sm border-t border-prussian relative z-10">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* About */}
-          <div>
-            <h3 className="text-xl font-bold text-white mb-4">
-              <span className="text-orange">Physics</span> Association
+    <footer
+      className="relative z-10"
+      style={{
+        background: 'var(--bg)',
+        borderTop: '4px dashed var(--border)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 py-16">
+          
+          {/* Brand */}
+          <div className="md:col-span-5">
+            <h3
+              className="text-5xl text-accent2 hover-scribble inline-block mb-4"
+              style={{ transform: 'rotate(-2deg)' }}
+            >
+              Physics Association
             </h3>
-            <p className="text-gray-400">
-              Promoting the beautiful language of physics at BITS Pilani
+            <p className="text-2xl text-text-dim mt-2">
+              Promoting the beautiful language of physics at BITS Pilani.
+              A community of passionate nerds exploring the universe!
             </p>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-bold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/" className="text-alabaster hover:text-orange transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-alabaster hover:text-orange transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-alabaster hover:text-orange transition-colors"
-                >
-                  Blog
-                </Link>
-              </li>
+          <div className="md:col-span-3 md:col-start-7">
+            <p className="text-3xl text-accent3 mb-4 underline decoration-wavy">
+              Navigate
+            </p>
+            <ul className="space-y-3">
+              {[
+                { label: 'Home', href: '/' },
+                { label: 'About', href: '/about' },
+                { label: 'Blog', href: '/blog' },
+                { label: 'Newsletter', href: '/newsletter' },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-2xl text-text hover:text-accent transition-colors hover-scribble inline-block"
+                  >
+                    ➔ {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Social Links */}
-          <div>
-            <h4 className="text-lg font-bold text-white mb-4">Follow Us</h4>
-            <div className="flex gap-4">
+          {/* Social */}
+          <div className="md:col-span-3">
+            <p className="text-3xl text-accent mb-4 underline decoration-wavy">
+              Connect
+            </p>
+            <div className="flex flex-wrap gap-4">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -56,7 +68,13 @@ export default function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-alabaster hover:text-orange transition-colors text-2xl"
+                    className="w-12 h-12 flex items-center justify-center text-3xl hover-scribble shadow-[3px_3px_0_var(--border)]"
+                    style={{
+                      border: '2px dashed var(--border)',
+                      color: 'var(--text-dim)',
+                      borderRadius: '50% 40% 50% 40%',
+                      background: 'var(--bg-surface)'
+                    }}
                     aria-label={social.name}
                   >
                     <Icon />
@@ -67,10 +85,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="border-t border-gray-700 pt-8 text-center text-gray-500">
+        {/* Bottom bar */}
+        <div
+          className="py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center text-xl text-text-muted"
+          style={{ borderTop: '2px dashed var(--rule)' }}
+        >
           <p>
-            &copy; {currentYear} BITS Pilani Physics Association. All rights reserved.
+            © {currentYear} Physics Association, BITS Pilani.
+          </p>
+          <p className="hover-scribble">
+            Made with ☕ and <span className="text-accent3">math</span>.
           </p>
         </div>
       </div>

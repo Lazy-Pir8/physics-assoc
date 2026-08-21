@@ -1,4 +1,4 @@
-import { Banner, SectionHeading, ArticleCard } from '@/components';
+import { Banner, ArticleCard } from '@/components';
 import { featuredArticles, aboutContent } from '@/constants';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,66 +6,112 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <>
-      {/* Banner Section */}
       <Banner />
 
-      {/* About Section */}
-      <section className="py-20 bg-transparent">
-        <div className="container mx-auto px-4">
-          <SectionHeading title="About Us" />
+      {/* ── About — sketchbook style ── */}
+      <section style={{ background: 'var(--bg-raised)', borderColor: 'var(--border)' }} className="border-t-4 border-dashed">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+          
+          <div className="text-center mb-12">
+            <h2 className="text-5xl text-accent2 inline-block relative hover-scribble" style={{ transform: 'rotate(-2deg)' }}>
+              About Us
+              <div className="absolute -bottom-2 left-0 w-full h-1 bg-accent2 rounded-full" style={{ transform: 'rotate(1deg)' }} />
+            </h2>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Content */}
-            <div>
-              <p className="text-gray-300 text-lg leading-relaxed mb-8">
+            {/* Image as a polaroid/taped photo */}
+            <div className="relative group">
+              <div
+                className="relative overflow-hidden bg-white p-4 pb-12 shadow-xl hover-scribble"
+                style={{
+                  transform: 'rotate(2deg)',
+                  transition: 'transform 0.3s',
+                }}
+              >
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src={aboutContent.image}
+                    alt="Physics Association team"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <p className="absolute bottom-3 left-0 w-full text-center text-black text-xl" style={{ fontFamily: '"Slackside One", cursive' }}>
+                  The Team!
+                </p>
+              </div>
+              {/* Tape */}
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-24 h-8 bg-white/50 backdrop-blur-sm" style={{ transform: 'rotate(-4deg)' }} />
+            </div>
+
+            {/* Text */}
+            <div className="flex flex-col items-start">
+              <h3 className="text-4xl text-text mb-6 leading-tight" style={{ transform: 'rotate(1deg)' }}>
+                A bunch of nerds promoting the beautiful language of physics!
+              </h3>
+              <p
+                className="mb-8 text-2xl text-text-dim"
+              >
                 {aboutContent.description}
               </p>
-              <Link
-                href="/about"
-                className="inline-block bg-orange hover:bg-orange/80 text-white font-bold py-3 px-8 rounded-lg transition-colors"
-              >
-                Read More
+              <Link href="/about" className="btn-accent">
+                Read More ➔
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Image */}
-            <div className="relative h-96 rounded-lg overflow-hidden">
-              <Image
-                src={aboutContent.image}
-                alt="About Us"
-                fill
-                className="object-cover"
-              />
+      {/* ── Events — Sticky note style ── */}
+      <section style={{ background: 'var(--bg)' }}>
+        <div className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+          
+          <div className="text-center mb-12">
+            <h2 className="text-5xl text-accent3 inline-block relative hover-scribble" style={{ transform: 'rotate(1deg)' }}>
+              Events
+              <div className="absolute -bottom-2 left-0 w-full h-1 bg-accent3 rounded-full" style={{ transform: 'rotate(-2deg)' }} />
+            </h2>
+          </div>
+
+          <div className="flex justify-center">
+            <div
+              className="p-10 max-w-xl w-full text-center hover-scribble shadow-xl"
+              style={{
+                background: 'var(--accent)',
+                color: 'var(--bg)',
+                transform: 'rotate(-2deg)',
+                borderRadius: '2px 15px 4px 20px',
+              }}
+            >
+              <p className="text-2xl mb-4 font-bold" style={{ opacity: 0.7 }}>
+                STATUS: UPCOMING
+              </p>
+              <h3 className="text-4xl mb-6">
+                Exciting new physics events and seminars are being planned!
+              </h3>
+              <p className="text-2xl">
+                Check back soon. 🚀
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Events Section */}
-      <section className="py-20 bg-prussian/20 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Upcoming Events"
-            subtitle="We're thinking of amazing new ones for you 🚀"
-          />
-          <div className="text-center py-12">
-            <p className="text-gray-400 text-lg">
-              Check back soon for exciting new physics events and seminars!
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Articles Section */}
-      <section className="py-20 bg-transparent">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-start mb-12">
-            <SectionHeading title="Featured Articles" />
+      {/* ── Featured Articles ── */}
+      <section style={{ background: 'var(--bg-raised)', borderColor: 'var(--border)' }} className="border-t-4 border-dashed">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+          
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-16">
+            <h2 className="text-5xl text-accent inline-block relative hover-scribble" style={{ transform: 'rotate(-1deg)' }}>
+              Featured Articles
+              <div className="absolute -bottom-2 left-0 w-full h-1 bg-accent rounded-full" style={{ transform: 'rotate(1deg)' }} />
+            </h2>
             <Link
               href="/blog"
-              className="text-orange hover:text-orange/80 transition-colors font-semibold whitespace-nowrap mt-4"
+              className="btn-outline text-2xl"
             >
-              Go to Blog →
+              All Articles ➔
             </Link>
           </div>
 

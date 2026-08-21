@@ -11,7 +11,7 @@ const PdfViewer = dynamic(() => import('@/components/PdfViewer'), {
   ssr: false,
   loading: () => (
     <div className="py-24 flex items-center justify-center">
-      <div className="w-10 h-10 border-4 border-prussian border-t-orange rounded-full animate-spin" />
+      <div className="text-4xl text-accent hover-scribble">Loading PDF... ⏳</div>
     </div>
   ),
 });
@@ -50,20 +50,20 @@ export default function NewsletterViewerPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-prussian border-t-orange rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg)' }}>
+        <div className="text-4xl text-accent hover-scribble">Searching archives... 🔍</div>
       </div>
     );
   }
 
   if (notFound || !newsletter) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-        <h1 className="text-3xl font-bold text-white mb-3">Newsletter not found</h1>
-        <p className="text-gray-500 mb-8">It may have been unpublished or removed.</p>
+      <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center" style={{ background: 'var(--bg)' }}>
+        <h1 className="text-6xl text-accent3 mb-4 hover-scribble" style={{ transform: 'rotate(2deg)' }}>Newsletter not found! 📭</h1>
+        <p className="text-3xl text-text-dim mb-8">It may have been unpublished or removed.</p>
         <Link
           href="/newsletter"
-          className="bg-orange hover:bg-orange/80 text-white font-bold py-2.5 px-6 rounded-lg transition-colors"
+          className="btn-accent"
         >
           Back to Newsletters
         </Link>
@@ -72,32 +72,40 @@ export default function NewsletterViewerPage() {
   }
 
   return (
-    <div className="min-h-screen pt-8 pb-20">
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto mb-6">
+    <div className="min-h-screen pt-12 pb-24" style={{ background: 'var(--bg)' }}>
+      <div className="absolute inset-0 dot-grid" style={{ opacity: 0.3 }} />
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="max-w-4xl mx-auto mb-10 text-center">
           <button
             onClick={() => router.push('/newsletter')}
-            className="block text-gray-400 hover:text-orange transition-colors text-sm mb-4 items-center gap-1"
+            className="text-2xl text-text-muted hover:text-accent transition-colors mb-6 inline-flex items-center gap-2 hover-scribble"
           >
-            <span className="inline-flex items-center gap-1">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to Newsletters
-            </span>
+            <span>←</span> Back to Newsletters
           </button>
-          {newsletter.issue && (
-            <span className="block text-xs font-semibold uppercase tracking-wide text-orange/80">
-              {newsletter.issue}
-            </span>
-          )}
-          <h1 className="text-3xl font-bold text-white mt-1">{newsletter.title}</h1>
+          
+          <div className="mb-2">
+            {newsletter.issue && (
+              <span className="text-3xl text-accent font-bold" style={{ transform: 'rotate(-2deg)', display: 'inline-block' }}>
+                {newsletter.issue}
+              </span>
+            )}
+          </div>
+          
+          <h1 className="text-6xl md:text-7xl text-text mb-4 hover-scribble inline-block" style={{ transform: 'rotate(1deg)' }}>
+            {newsletter.title}
+          </h1>
+          
           {newsletter.description && (
-            <p className="text-gray-400 mt-2">{newsletter.description}</p>
+            <p className="text-3xl text-text-dim mt-4 max-w-2xl mx-auto">
+              {newsletter.description}
+            </p>
           )}
         </div>
 
-        <PdfViewer url={newsletter.file_url} />
+        <div className="max-w-5xl mx-auto border-4 border-dashed rounded-xl p-4 md:p-8" style={{ borderColor: 'var(--border)', background: 'var(--bg-raised)', transform: 'rotate(-1deg)' }}>
+          <PdfViewer url={newsletter.file_url} />
+        </div>
       </div>
     </div>
   );
